@@ -322,6 +322,9 @@ function handleHoleClick(hole, event) {
 
 // 击中地鼠
 function hitMole(hole, mole, event) {
+    // 立即移除 show 类，防止多次点击得分
+    mole.classList.remove('show');
+    
     // 增加分数
     gameState.score += GAME_CONFIG.scorePerHit;
     updateScoreDisplay();
@@ -341,9 +344,8 @@ function hitMole(hole, mole, event) {
         elements.gameBoard.classList.remove('shake');
     }, 300);
     
-    // 隐藏地鼠
+    // 移除 hit 类
     setTimeout(() => {
-        mole.classList.remove('show');
         mole.classList.remove('hit');
     }, 300);
     
